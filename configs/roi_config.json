@@ -1,0 +1,53 @@
+{
+  "video": "cam4_dev_001.mp4",
+  "frame_width": 912,
+  "frame_height": 404,
+  "roi_polygon": [
+    [
+      236,
+      220
+    ],
+    [
+      520,
+      234
+    ],
+    [
+      520,
+      262
+    ],
+    [
+      236,
+      248
+    ]
+  ],
+  "stop_line": [
+    [
+      232,
+      216
+    ],
+    [
+      232,
+      254
+    ]
+  ],
+  "lane_direction": {
+    "points": [
+      [
+        520,
+        248
+      ],
+      [
+        236,
+        234
+      ]
+    ],
+    "unit_vector": [
+      -0.9987871732972773,
+      -0.049235987416062964
+    ]
+  },
+  "reference_frame_idx": 150,
+  "roi_review_status": "provisional_visual_review",
+  "anchor": "bbox_center",
+  "notes": "Original geometry retained after visual inspection of six development frames. Team must confirm lane extent and stop line before evaluation."
+}
