@@ -1,0 +1,17 @@
+clip_id,frame_idx,track_id,method,state
+demo,1,1,state_machine,unknown
+demo,2,1,state_machine,unknown
+demo,3,1,state_machine,moving
+demo,4,1,state_machine,moving
+demo,5,1,state_machine,moving
+demo,6,1,state_machine,stopped
+demo,7,1,state_machine,stopped
+demo,8,1,state_machine,stopped
+demo,1,2,state_machine,unknown
+demo,2,2,state_machine,unknown
+demo,3,2,state_machine,moving
+demo,4,2,state_machine,moving
+demo,5,2,state_machine,moving
+demo,6,2,state_machine,moving
+demo,7,2,state_machine,moving
+demo,8,2,state_machine,moving
