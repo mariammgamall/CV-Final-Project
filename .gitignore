@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+# raw videos stay out of git (link them in the README instead)
+data/*.mp4
+data/*.avi
+.pytest_cache/
+*.partial.mp4
+results/*.mp4
+samples/*.partial.mp4
