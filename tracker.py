@@ -24,8 +24,7 @@ from detector import OUT_CLASSES, class_ids, detect_frame, load_model, resolve_d
 
 COLUMNS = [
     "clip_id", "frame_idx", "track_id",
-    "x", "y", "w", "h",
-    "confidence", "class_name"
+    "x", "y", "w", "h"
 ]
 
 
@@ -106,8 +105,7 @@ def track_video(video, writer, model, clip_id, conf=0.25, imgsz=960, device="aut
             csv_rows.append([
                 row[0], row[1], row[2],
                 row[7], row[8],
-                round(x2 - x1, 2), round(y2 - y1, 2),
-                row[9], row[10]
+                round(x2 - x1, 2), round(y2 - y1, 2)
             ])
 
         writer.writerows(csv_rows)
