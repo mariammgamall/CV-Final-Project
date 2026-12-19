@@ -1,5 +1,7 @@
 import pandas as pd
 import math
+import argparse
+from pathlib import Path
 INPUT_FILE = "tracks_sample_temp.csv"
 OUTPUT_FILE = "predictions_state_machine.csv"
 
@@ -84,8 +86,23 @@ def classify_track(track):
 
 def main():
 
-    # Read the input CSV
-    df = pd.read_csv(INPUT_FILE)
+    # Allow custom input and output paths.
+    parser = argparse.ArgumentParser(
+        description="Two-threshold vehicle state classification"
+    )
+
+    parser.add_argument("--tracks", default=INPUT_FILE)
+    parser.add_argument("--out", default=OUTPUT_FILE)
+
+    args = parser.parse_args()
+
+    # Read the input CSV.
+    df = pd.read_csv(args.tracks)
+
+    # Support the shared tracking format and original sample data.
+    if {"x", "y"}.issubset(df.columns):
+        df["x_center"] = df["x"]
+        df["y_center"] = df["y"]
 
     # Check required columns
     required_columns = [
@@ -124,13 +141,16 @@ def main():
 
     output.insert(3, "method", "state_machine")
 
-    # Save predictions
-    output.to_csv(OUTPUT_FILE, index=False)
+    # Save predictions using the selected output path.
+    output_path = Path(args.out)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    output.to_csv(output_path, index=False)
 
     print("State Machine completed successfully!")
-    print(f"Output saved to: {OUTPUT_FILE}")
-    print(output.to_string(index=False))
-
+    print(f"Output saved to: {output_path}")
+    print(f"Total predictions: {len(output)}")
+    print(output["state"].value_counts())
 
 if __name__ == "__main__":
     main()
