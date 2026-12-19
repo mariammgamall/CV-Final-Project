@@ -22,8 +22,11 @@ from ultralytics.utils import ROOT, YAML, IterableSimpleNamespace
 
 from detector import OUT_CLASSES, class_ids, detect_frame, load_model, resolve_device
 
-COLUMNS = ["clip_id", "frame_idx", "track_id", "x1", "y1", "x2", "y2",
-           "center_x", "center_y", "confidence", "class_name"]
+COLUMNS = [
+    "clip_id", "frame_idx", "track_id",
+    "x", "y", "w", "h",
+    "confidence", "class_name"
+]
 
 
 def _draw(frame, rows):
@@ -96,7 +99,18 @@ def track_video(video, writer, model, clip_id, conf=0.25, imgsz=960, device="aut
                          round(float(cx1 + cx2) / 2, 2), round(float(cy1 + cy2) / 2, 2),
                          round(float(c), 4), OUT_CLASSES[int(k)]])
             ids.add(int(tid))
-        writer.writerows(rows)
+        # Export bounding boxes in the shared center-based format.
+        csv_rows = []
+        for row in rows:
+            x1, y1, x2, y2 = row[3:7]
+            csv_rows.append([
+                row[0], row[1], row[2],
+                row[7], row[8],
+                round(x2 - x1, 2), round(y2 - y1, 2),
+                row[9], row[10]
+            ])
+
+        writer.writerows(csv_rows)
         n_rows += len(rows)
         if pw is not None:
             _draw(frame, rows)
