@@ -1,0 +1,5 @@
+method,labeled_frames,queue_count_mae,exact_count_frames,overcount_frames,undercount_frames,notes
+two_frame,43,0.023255813953488372,42,1,0,threshold=0.75 px/frame (development-selected)
+state_machine,43,0.09302325581395349,39,4,0,supplied settings; not retuned
+multi_frame_trend,43,0.023255813953488372,42,1,0,supplied settings; not retuned
+count_all_roi,43,0.3953488372093023,29,14,0,optional naive baseline; no motion classification
