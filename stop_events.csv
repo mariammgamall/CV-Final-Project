@@ -1,5 +1,5 @@
 clip_id,manual_vehicle_id,stop_frame_idx,resume_frame_idx,track_id
-cam4_dev_001_raw,v01,116,209,
+cam4_dev_001_raw,v01,116,209,268
 cam4_test_001_raw,v01,154,435,
 cam4_test_001_raw,v02,190,462,
 cam4_test_001_raw,v03,208,464,
