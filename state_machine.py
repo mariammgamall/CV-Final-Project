@@ -2,11 +2,11 @@ import pandas as pd
 import math
 import argparse
 from pathlib import Path
-INPUT_FILE = "tracks_sample_temp.csv"
+INPUT_FILE = "tracks.csv"
 OUTPUT_FILE = "predictions_state_machine.csv"
 
-T_STOP = 3.0
-T_MOVE = 6.0
+T_STOP = 1.0
+T_MOVE = 1.5
 
 STOP_CONFIRM = 3
 MOVE_CONFIRM = 2
@@ -31,23 +31,35 @@ def classify_track(track):
     move_counter = 0
 
     previous_position = None
+    previous_frame = None
 
     predictions = []
 
     for _, row in track.iterrows():
+
+        frame_idx = int(row["frame_idx"])
 
         current_position = (
             row["x_center"],
             row["y_center"]
         )
 
-        # First observation
-        if previous_position is None:
+        # First observation or missing-frame gap
+        if (
+            previous_frame is None
+            or frame_idx != previous_frame + 1
+        ):
+            state = "unknown"
+            stop_counter = 0
+            move_counter = 0
+
             previous_position = current_position
+            previous_frame = frame_idx
+
             predictions.append(state)
             continue
 
-        # Calculate movement
+        # Calculate movement between consecutive frames
         distance = calculate_distance(
             previous_position,
             current_position
@@ -79,6 +91,7 @@ def classify_track(track):
             move_counter = 0
 
         previous_position = current_position
+        previous_frame = frame_idx
 
         predictions.append(state)
 
