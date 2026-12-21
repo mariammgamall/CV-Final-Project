@@ -112,3 +112,27 @@ methods using the same tracking data, ROI and ground
 truth annotations.
 
 No parameter tuning is performed on the test clip.
+## Evaluation Protocol Update
+
+The original test clip was initially reserved for
+independent evaluation.
+
+During test inspection, duplicate detections caused by
+overlapping tile boundaries were identified and corrected.
+
+Consequently, cam4_test_001_raw is now classified as a
+reviewed test clip for diagnostic and post-review evaluation.
+
+The original evaluation is retained for comparison.
+
+Future method development may use the reviewed clip
+for error analysis, but independent performance claims
+must be based on fresh holdout data.
+
+All final method parameters must be frozen before
+evaluating the fresh holdout.
+
+See:
+- tile_review.md
+- docs/track_id_remapping.md
+- docs/post_review_evaluation.md
