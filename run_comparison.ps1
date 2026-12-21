@@ -4,7 +4,14 @@ param(
     [Parameter(Mandatory=$true)][int]$Frames,
     [Parameter(Mandatory=$true)][string]$Truth,
     [Parameter(Mandatory=$true)][string]$Out,
-    [string]$Events = ""
+    [string]$Events = "stop_events.csv",
+    [int]$WindowSize = 5,
+    [int]$ResumeWindow = 3,
+    [double]$TStop = 0.5,
+    [double]$TMove = 1.5,
+    [int]$StopConfirm = 3,
+    [int]$MoveConfirm = 2,
+    [int]$MaxGap = 3
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,7 +33,7 @@ Run-Python state_machine.py --tracks $Tracks --out "$Out/state_machine.csv"
 
 Run-Python multi_frame_trend.py --tracks $Tracks --out "$Out/multi_frame.csv"
 
-Run-Python hybrid_motion.py --tracks $Tracks --out "$Out/hybrid_motion.csv"
+Run-Python hybrid_motion.py --tracks $Tracks --out "$Out/hybrid_motion.csv" --window-size $WindowSize --resume-window $ResumeWindow --t-stop $TStop --t-move $TMove --stop-confirm $StopConfirm --move-confirm $MoveConfirm --max-gap $MaxGap
 
 $evalArgs = @(
     "src/evaluate_comparison.py",
@@ -52,3 +59,4 @@ if ($Events -ne "") {
 Run-Python @evalArgs
 
 Write-Host "Evaluation completed: $Clip"
+
