@@ -87,8 +87,6 @@ def evaluate_events(events, predictions, clip_id, method,
         & (predictions["method"] == method)
     ].copy()
 
-    if events.empty:
-        raise ValueError("No annotated events for selected clip")
 
     if predictions.empty:
         raise ValueError("No predictions for selected clip and method")
@@ -216,7 +214,17 @@ def evaluate_events(events, predictions, clip_id, method,
             "status": status
         })
 
-    comparison = pd.DataFrame(comparison)
+    comparison = pd.DataFrame(comparison, columns=[
+        "clip_id", "method", "manual_vehicle_id",
+        "track_id", "event_type", "ground_truth_frame",
+        "predicted_frame", "delay_frames",
+        "delay_seconds", "status"
+    ])
+
+    for column in ["delay_frames", "delay_seconds"]:
+        comparison[column] = pd.to_numeric(
+            comparison[column], errors="raise"
+        )
 
     # Summarize stop and resume timing separately.
     summary = []
