@@ -1,0 +1,4 @@
+clip_id,manual_vehicle_id,stop_frame_idx,resume_frame_idx,track_id
+cam4_dev_003_raw,v01,179,348,
+cam4_dev_003_raw,v02,207,351,
+cam4_dev_003_raw,v03,233,370,
