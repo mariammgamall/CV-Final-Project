@@ -109,12 +109,12 @@ cam4_dev_001_raw,106,0,0
 cam4_dev_001_raw,107,0,0
 cam4_dev_001_raw,108,0,0
 cam4_dev_001_raw,109,0,0
-cam4_dev_001_raw,110,1,0
+cam4_dev_001_raw,110,0,0
 cam4_dev_001_raw,111,0,0
 cam4_dev_001_raw,112,0,0
 cam4_dev_001_raw,113,1,0
-cam4_dev_001_raw,114,1,0
-cam4_dev_001_raw,115,1,0
+cam4_dev_001_raw,114,0,0
+cam4_dev_001_raw,115,0,0
 cam4_dev_001_raw,116,1,0
 cam4_dev_001_raw,117,1,0
 cam4_dev_001_raw,118,1,0
@@ -156,7 +156,7 @@ cam4_dev_001_raw,153,1,0
 cam4_dev_001_raw,154,1,0
 cam4_dev_001_raw,155,1,0
 cam4_dev_001_raw,156,1,0
-cam4_dev_001_raw,157,1,0
+cam4_dev_001_raw,157,0,0
 cam4_dev_001_raw,158,1,0
 cam4_dev_001_raw,159,1,0
 cam4_dev_001_raw,160,1,0
@@ -176,7 +176,7 @@ cam4_dev_001_raw,173,1,0
 cam4_dev_001_raw,174,1,0
 cam4_dev_001_raw,175,1,0
 cam4_dev_001_raw,176,1,0
-cam4_dev_001_raw,177,1,0
+cam4_dev_001_raw,177,0,0
 cam4_dev_001_raw,178,1,0
 cam4_dev_001_raw,179,1,0
 cam4_dev_001_raw,180,1,0
@@ -207,7 +207,7 @@ cam4_dev_001_raw,204,1,0
 cam4_dev_001_raw,205,1,0
 cam4_dev_001_raw,206,1,0
 cam4_dev_001_raw,207,1,0
-cam4_dev_001_raw,208,1,0
+cam4_dev_001_raw,208,0,0
 cam4_dev_001_raw,209,1,0
 cam4_dev_001_raw,210,1,0
 cam4_dev_001_raw,211,1,0

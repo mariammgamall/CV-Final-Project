@@ -1,11 +1,11 @@
-﻿# Post-Review Evaluation
+# Post-Review Evaluation
 
 ## Purpose
 
 Evaluate all three motion classification methods using
 the corrected shared detection and tracking exports.
 
-No motion classification thresholds were changed.
+The development-selected Two-Frame threshold of 0.75 pixels/frame was explicitly passed for both clips. The original post-review export accidentally used the CLI default of 1.0; this revised evaluation restores the agreed threshold. The State Machine and Multi-Frame Trend parameters remain unchanged.
 
 ## Tracking Comparison
 
@@ -27,7 +27,7 @@ not a detection precision or recall measurement.
 | Method | Original test MAE | Corrected test MAE | Corrected RMSE | Exact accuracy |
 |---|---:|---:|---:|---:|
 | Zero baseline | 1.6500 | 1.6500 | 2.3910 | 48.33% |
-| Two-frame | 1.1500 | 0.3667 | 0.7303 | 70.00% |
+| Two-frame | 1.0167 | 0.4667 | 0.8367 | 63.33% |
 | State machine | 1.1333 | 0.4167 | 0.8266 | 68.33% |
 | Multi-frame trend | 1.2500 | 0.4000 | 0.7958 | 68.33% |
 
@@ -35,7 +35,7 @@ not a detection precision or recall measurement.
 
 | Method | MAE | RMSE | Exact accuracy |
 |---|---:|---:|---:|
-| Two-frame | 0.0465 | 0.2157 | 95.35% |
+| Two-frame | 0.0233 | 0.1525 | 97.67% |
 | State machine | 0.0233 | 0.1525 | 97.67% |
 | Multi-frame trend | 0.0233 | 0.1525 | 97.67% |
 
@@ -43,7 +43,7 @@ not a detection precision or recall measurement.
 
 | Method | Stop matches | Resume matches |
 |---|---:|---:|
-| Two-frame | 2/5 | 4/5 |
+| Two-frame | 4/5 | 5/5 |
 | State machine | 1/5 | 1/5 |
 | Multi-frame trend | 2/5 | 0/5 |
 
@@ -54,9 +54,7 @@ The matching window is 20 frames at 10 FPS.
 The corrected tracking exports substantially reduced
 queue count errors across all three methods.
 
-The proposed multi-frame method achieved lower MAE
-than the state-machine baseline but did not outperform
-the two-frame baseline on the reviewed test clip.
+The proposed multi-frame method achieved the lowest queue count MAE on the reviewed test clip (0.4000 vehicles), compared with State Machine (0.4167) and Two-Frame (0.4667). The three motion methods tied on development MAE. The proposed method did not outperform Two-Frame on stop/resume matching; the latter matched four of five stop events and all five resume events, with mean absolute timing errors of 0.65 s and 0.86 s respectively.
 
 Resume detection remains an important limitation.
 
