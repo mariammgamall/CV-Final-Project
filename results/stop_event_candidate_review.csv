@@ -1,0 +1,4 @@
+clip_id,manual_vehicle_id,candidate_track_id,manual_stop_frame,manual_resume_frame,method,first_stopped_frame_within_event,delay_if_valid_s,preonset_note,match_status
+cam4_dev_001_raw,v01,414,116,209,two_frame,116,0.0,"Isolated premature stopped at frame 113; intermittent moving/unknown after onset",candidate_pending_confirmation
+cam4_dev_001_raw,v01,414,116,209,state_machine,116,,"Already stopped from frame 96 (2.0 s early); invalid zero-delay credit",candidate_pending_confirmation
+cam4_dev_001_raw,v01,414,116,209,multi_frame_trend,120,0.4,"First stopped within interval; onset candidate",candidate_pending_confirmation
