@@ -1,0 +1,9 @@
+method,clip_id,scope,evaluated_frames,mae,rmse,exact_count_accuracy_pct,overestimated_frames,underestimated_frames
+zero_count_baseline,cam4_test_001_raw,all_frames,60,1.65,2.3909551787239063,48.333333333333336,0,31
+zero_count_baseline,cam4_test_001_raw,non_empty_queue,31,3.193548387096774,3.3263367431804403,0.0,0,31
+two_frame,cam4_test_001_raw,all_frames,60,0.36666666666666664,0.7302967433402214,70.0,14,4
+two_frame,cam4_test_001_raw,non_empty_queue,31,0.45161290322580644,0.672021505032247,54.83870967741935,10,4
+state_machine,cam4_test_001_raw,all_frames,60,0.4166666666666667,0.8266397845091497,68.33333333333333,17,2
+state_machine,cam4_test_001_raw,non_empty_queue,31,0.5161290322580645,0.762000762001143,51.61290322580645,13,2
+multi_frame_trend,cam4_test_001_raw,all_frames,60,0.4,0.7958224257542215,68.33333333333333,18,1
+multi_frame_trend,cam4_test_001_raw,non_empty_queue,31,0.4838709677419355,0.6956083436402524,51.61290322580645,14,1
