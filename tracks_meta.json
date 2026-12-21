@@ -27,9 +27,11 @@
     "first_frame": 0,
     "last_frame": 429,
     "processed_frames": 430,
-    "unique_tracks": 111,
-    "csv_rows": 5155,
+    "unique_tracks": 98,
+    "csv_rows": 5143,
     "boxes_clamped_to_frame": 302,
-    "weights": "best.pt"
+    "weights": "best.pt",
+    "weights_sha256": "d29ca86813dbaf7bd1d9d0c1387ce39cc50840635de2696bc4f25dc77ca3769d",
+    "tile_fragment_check": true
   }
 ]
