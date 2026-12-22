@@ -7,15 +7,16 @@ param(
     [string]$Events = "stop_events.csv",
     [int]$WindowSize = 5,
     [int]$ResumeWindow = 3,
-    [double]$TStop = 0.5,
-    [double]$TMove = 1.5,
+    [double]$TStop = 0.75,
+    [double]$TMove = 1.0,
     [int]$StopConfirm = 3,
     [int]$MoveConfirm = 2,
-    [int]$MaxGap = 3
+    [int]$MaxGap = 3,
+    [string]$Python = "python"
 )
 
 $ErrorActionPreference = "Stop"
-$py = "D:\Old Data\CV-venv\Scripts\python.exe"
+$py = $Python
 $roi = "configs/roi_config_raw.json"
 
 function Run-Python {
