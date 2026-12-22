@@ -136,3 +136,48 @@ See:
 - tile_review.md
 - docs/track_id_remapping.md
 - docs/post_review_evaluation.md
+
+## Expanded Dataset and Video Access
+
+Raw videos:
+https://drive.google.com/drive/folders/1Ilak9T-5hqSf00uD78pVRBcQJPPQJCuz
+
+All clips use NGSIM Lankershim Camera 4,
+640x480 resolution and approximately 10 FPS.
+
+| Clip | Frames | Role |
+|---|---:|---|
+| cam4_dev_001_raw.mp4 | 430 | Development |
+| cam4_dev_002_raw.mp4 | 600 | Development |
+| cam4_dev_003_raw.mp4 | 600 | Development |
+| cam4_test_001_raw.mp4 | 600 | Reviewed diagnostic test |
+| cam4_holdout_001_raw.mp4 | 600 | Independent holdout |
+| cam4_holdout_002_raw.mp4 | 600 | Independent holdout |
+
+Total: 3430 frames across six non-overlapping clips.
+
+### Expanded Clip Extraction
+
+Times are relative to the original source video.
+
+| Clip | Source recording | Interval (seconds) |
+|---|---|---|
+| dev_002 | 08:30-08:45 | 180-240 |
+| dev_003 | 08:30-08:45 | 810-870 |
+| holdout_001 | 08:45-09:00 | 150-210 |
+| holdout_002 | 08:45-09:00 | 480-540 |
+
+### Visualization Outputs
+
+Final reviewed-test comparisons:
+https://drive.google.com/drive/folders/1h3vZR0p4Wmj5xH_5YW6fvCvsJYqCgnRx
+
+Historical tracking outputs:
+https://drive.google.com/drive/folders/187nPiTZGLRgXqD_E41WNU_c-BqQwQrCP
+
+Historical tracking videos are retained for documentation
+and are not additional raw evaluation clips.
+
+The hybrid parameters were frozen using development data
+before independent holdout evaluation.
+
