@@ -1,9 +1,9 @@
 method,clip_id,event_type,matching_window_frames,expected_events,matched_events,unmatched_events,match_rate_pct,mean_delay_frames,mean_absolute_delay_frames,mean_delay_seconds,mean_absolute_delay_seconds
-two_frame,cam4_dev_003_raw,stop,20,0,0,0,,,,,
-two_frame,cam4_dev_003_raw,resume,20,0,0,0,,,,,
-state_machine,cam4_dev_003_raw,stop,20,0,0,0,,,,,
-state_machine,cam4_dev_003_raw,resume,20,0,0,0,,,,,
-multi_frame_trend,cam4_dev_003_raw,stop,20,0,0,0,,,,,
-multi_frame_trend,cam4_dev_003_raw,resume,20,0,0,0,,,,,
-hybrid_motion,cam4_dev_003_raw,stop,20,0,0,0,,,,,
-hybrid_motion,cam4_dev_003_raw,resume,20,0,0,0,,,,,
+two_frame,cam4_dev_003_raw,stop,20,3,2,1,66.66666666666666,7.0,7.0,0.7,0.7
+two_frame,cam4_dev_003_raw,resume,20,3,2,1,66.66666666666666,5.5,5.5,0.55,0.55
+state_machine,cam4_dev_003_raw,stop,20,3,1,2,33.33333333333333,-8.0,8.0,-0.8,0.8
+state_machine,cam4_dev_003_raw,resume,20,3,2,1,66.66666666666666,17.5,17.5,1.75,1.75
+multi_frame_trend,cam4_dev_003_raw,stop,20,3,2,1,66.66666666666666,-8.0,8.0,-0.8,0.8
+multi_frame_trend,cam4_dev_003_raw,resume,20,3,1,2,33.33333333333333,18.0,18.0,1.8,1.8
+hybrid_motion,cam4_dev_003_raw,stop,20,3,1,2,33.33333333333333,-3.0,3.0,-0.3,0.3
+hybrid_motion,cam4_dev_003_raw,resume,20,3,2,1,66.66666666666666,16.0,16.0,1.6,1.6

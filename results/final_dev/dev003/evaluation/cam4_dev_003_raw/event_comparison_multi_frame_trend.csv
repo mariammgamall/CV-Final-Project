@@ -1,1 +1,7 @@
 clip_id,method,manual_vehicle_id,track_id,event_type,ground_truth_frame,predicted_frame,delay_frames,delay_seconds,status
+cam4_dev_003_raw,multi_frame_trend,v01,304.0,stop,179,178.0,-1.0,-0.1,matched
+cam4_dev_003_raw,multi_frame_trend,v01,304.0,resume,348,,,,no_matching_transition
+cam4_dev_003_raw,multi_frame_trend,v02,,stop,207,,,,unmatched_track_id
+cam4_dev_003_raw,multi_frame_trend,v02,,resume,351,,,,unmatched_track_id
+cam4_dev_003_raw,multi_frame_trend,v03,425.0,stop,233,218.0,-15.0,-1.5,matched
+cam4_dev_003_raw,multi_frame_trend,v03,425.0,resume,370,388.0,18.0,1.8,matched
