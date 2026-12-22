@@ -1,0 +1,7 @@
+clip_id,method,manual_vehicle_id,track_id,event_type,ground_truth_frame,predicted_frame,delay_frames,delay_seconds,status
+cam4_dev_003_raw,hybrid_motion,v01,304.0,stop,179,176.0,-3.0,-0.3,matched
+cam4_dev_003_raw,hybrid_motion,v01,304.0,resume,348,365.0,17.0,1.7,matched
+cam4_dev_003_raw,hybrid_motion,v02,,stop,207,,,,unmatched_track_id
+cam4_dev_003_raw,hybrid_motion,v02,,resume,351,,,,unmatched_track_id
+cam4_dev_003_raw,hybrid_motion,v03,425.0,stop,233,,,,no_matching_transition
+cam4_dev_003_raw,hybrid_motion,v03,425.0,resume,370,385.0,15.0,1.5,matched

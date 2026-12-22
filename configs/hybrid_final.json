@@ -1,0 +1,9 @@
+{
+  "window_size": 5,
+  "resume_window": 3,
+  "t_stop": 0.75,
+  "t_move": 1.0,
+  "stop_confirm": 3,
+  "move_confirm": 2,
+  "max_gap": 3
+}

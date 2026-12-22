@@ -1,0 +1,35 @@
+[
+  {
+    "clip_id": "cam4_holdout_001_raw",
+    "video": "cam4_holdout_001_raw.mp4",
+    "conf": 0.1,
+    "imgsz": 640,
+    "tile": 320,
+    "tile_overlap": 0.25,
+    "nms_iou": 0.5,
+    "agnostic_nms": true,
+    "containment": 0.8,
+    "device": "cpu",
+    "tracker": "candidate",
+    "tracker_params": {
+      "tracker_type": "bytetrack",
+      "track_high_thresh": 0.25,
+      "track_low_thresh": 0.1,
+      "new_track_thresh": 0.3,
+      "track_buffer": 30,
+      "match_thresh": 0.8,
+      "fuse_score": true
+    },
+    "fps": 10.0,
+    "width": 640,
+    "height": 480,
+    "total_video_frames": 600,
+    "first_frame": 0,
+    "last_frame": 599,
+    "processed_frames": 600,
+    "unique_tracks": 204,
+    "csv_rows": 11401,
+    "boxes_clamped_to_frame": 400,
+    "weights": "C:\\Users\\TECHNO\\AppData\\Local\\Temp\\marisia-visdrone-best.pt"
+  }
+]

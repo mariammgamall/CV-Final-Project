@@ -9,3 +9,9 @@ data/*.avi
 *.partial.mp4
 results/*.mp4
 samples/*.partial.mp4
+
+# Nested raw videos and generated previews
+data/**/*.mp4
+data/**/*.avi
+results/**/*.mp4
+*.pt

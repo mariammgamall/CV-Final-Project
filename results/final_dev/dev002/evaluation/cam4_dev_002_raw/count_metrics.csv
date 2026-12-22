@@ -1,0 +1,11 @@
+method,clip_id,scope,evaluated_frames,mae,rmse,exact_count_accuracy_pct,overestimated_frames,underestimated_frames
+zero_count_baseline,cam4_dev_002_raw,all_frames,60,0.0,0.0,100.0,0,0
+zero_count_baseline,cam4_dev_002_raw,non_empty_queue,0,,,,0,0
+two_frame,cam4_dev_002_raw,all_frames,60,0.0,0.0,100.0,0,0
+two_frame,cam4_dev_002_raw,non_empty_queue,0,,,,0,0
+state_machine,cam4_dev_002_raw,all_frames,60,0.0,0.0,100.0,0,0
+state_machine,cam4_dev_002_raw,non_empty_queue,0,,,,0,0
+multi_frame_trend,cam4_dev_002_raw,all_frames,60,0.0,0.0,100.0,0,0
+multi_frame_trend,cam4_dev_002_raw,non_empty_queue,0,,,,0,0
+hybrid_motion,cam4_dev_002_raw,all_frames,60,0.0,0.0,100.0,0,0
+hybrid_motion,cam4_dev_002_raw,non_empty_queue,0,,,,0,0
