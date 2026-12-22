@@ -1,5 +1,5 @@
 clip_id,manual_vehicle_id,stop_frame_idx,resume_frame_idx,track_id
 cam4_holdout_002_raw,v01,230,335,514
-cam4_holdout_002_raw,v02,250,343,460
-cam4_holdout_002_raw,v03,285,360,
+cam4_holdout_002_raw,v02,251,346,
+cam4_holdout_002_raw,v03,288,360,
 cam4_holdout_002_raw,v04,293,374,

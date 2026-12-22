@@ -1,9 +1,9 @@
 clip_id,method,manual_vehicle_id,track_id,event_type,ground_truth_frame,predicted_frame,delay_frames,delay_seconds,status
 cam4_holdout_002_raw,state_machine,v01,514.0,stop,230,,,,no_matching_transition
 cam4_holdout_002_raw,state_machine,v01,514.0,resume,335,,,,no_matching_transition
-cam4_holdout_002_raw,state_machine,v02,460.0,stop,250,233.0,-17.0,-1.7,matched
-cam4_holdout_002_raw,state_machine,v02,460.0,resume,343,350.0,7.0,0.7,matched
-cam4_holdout_002_raw,state_machine,v03,,stop,285,,,,unmatched_track_id
+cam4_holdout_002_raw,state_machine,v02,,stop,251,,,,unmatched_track_id
+cam4_holdout_002_raw,state_machine,v02,,resume,346,,,,unmatched_track_id
+cam4_holdout_002_raw,state_machine,v03,,stop,288,,,,unmatched_track_id
 cam4_holdout_002_raw,state_machine,v03,,resume,360,,,,unmatched_track_id
 cam4_holdout_002_raw,state_machine,v04,,stop,293,,,,unmatched_track_id
 cam4_holdout_002_raw,state_machine,v04,,resume,374,,,,unmatched_track_id

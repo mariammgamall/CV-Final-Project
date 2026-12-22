@@ -81,7 +81,7 @@ The experiments use six non-overlapping clips from NGSIM Lankershim Boulevard Ca
 - [Official NGSIM Dataset](https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Program-Lankershi/uv3e-y54k)
 - [Raw Video Clips](https://drive.google.com/drive/folders/1Ilak9T-5hqSf00uD78pVRBcQJPPQJCuz)
 - [Visualization Videos](https://drive.google.com/drive/folders/1h3vZR0p4Wmj5xH_5YW6fvCvsJYqCgnRx)
-- [Historical Outputs](https://drive.google.com/drive/folders/187nPiTZGLRgQd_E41WNU_c-BqQwQrCP)
+- [Historical Outputs](https://drive.google.com/drive/folders/187nPiTZGLRgXqD_E41WNU_c-BqQwQrCP)
 - [Dataset Documentation](dataset_info.md)
 
 ## Detection and Tracking
@@ -341,56 +341,41 @@ These results represent diagnostic performance rather than independent validatio
 
 ![Reviewed Test Comparison](docs/test_queue_comparison.png)
 
-### Preliminary Holdout Results
+### Holdout Results
 
-120 sampled frames across two additional clips, including 15 preliminary non-empty queue samples.
+120 visually reviewed samples across two additional clips,
+including 15 non-empty queue samples.
 
-| Method | MAE | RMSE | Accuracy |
-|---|---:|---:|---:|
-| Zero Baseline | 0.3000 | 0.9399 | 87.50% |
-| Two-Frame | 0.1667 | 0.6055 | 90.83% |
-| State Machine | 0.1750 | 0.6258 | 90.83% |
-| Multi-Frame | **0.1333** | **0.5164** | **92.50%** |
-| Hybrid | 0.1667 | 0.5774 | 90.00% |
+| Method | MAE | RMSE | Accuracy | Non-empty MAE |
+|---|---:|---:|---:|---:|
+| Zero Baseline | 0.2917 | 0.9265 | 87.50% | 2.3333 |
+| Two-Frame | 0.1750 | 0.6124 | 90.00% | 1.3333 |
+| State Machine | 0.1833 | 0.6325 | 90.00% | 1.4000 |
+| Multi-Frame | 0.1417 | 0.5244 | 91.67% | 1.1333 |
+| Hybrid | 0.1750 | 0.5845 | 89.17% | 1.4000 |
 
-#### Preliminary Non-Empty Queue Performance
+The Multi-Frame method achieves the lowest pooled MAE or shares the lowest value.
 
-| Method | MAE | RMSE | Accuracy |
-|---|---:|---:|---:|
-| Zero Baseline | 2.4000 | 2.6583 | 0.00% |
-| Two-Frame | 1.2667 | 1.6931 | 33.33% |
-| State Machine | 1.3333 | 1.7512 | 33.33% |
-| Multi-Frame | **1.0667** | **1.4606** | **40.00%** |
-| Hybrid | 1.3333 | 1.6330 | 20.00% |
+Overall accuracy should be interpreted alongside non-empty queue MAE because most sampled frames contain no stopped vehicles.
 
-#### Preliminary Event Timing Results
+![Holdout MAE](results/final_holdout/summary/mae.png)
 
-| Method | Stop Events Matched | Resume Events Matched | Mean Resume Delay |
-|---|---:|---:|---:|
-| Two-Frame | 2/4 | 2/4 | 0.00 s |
-| State Machine | 1/4 | 1/4 | +0.70 s |
-| Multi-Frame | 1/4 | 2/4 | +1.10 s |
-| Hybrid | 2/4 | 2/4 | +0.60 s |
+![Non-empty Queue MAE](results/final_holdout/summary/non_empty_mae.png)
 
-These holdout results are preliminary because manual annotation verification and event-to-track association review are incomplete.
+#### Holdout Event Matching
 
-The multi-frame method currently achieves the lowest holdout MAE.
+| Method | Matched stops | Matched resumes |
+|---|---:|---:|
+| Two-Frame | 1/4 | 1/4 |
+| State Machine | 0/4 | 0/4 |
+| Multi-Frame | 0/4 | 1/4 |
+| Hybrid | 1/4 | 1/4 |
 
-The hybrid method does not consistently outperform all comparison methods.
+Three of the four vehicles lack reliable individual tracking associations. Their events remain in the denominator rather than being treated as successful detections.
 
-The high proportion of empty-queue samples also limits the interpretation of overall accuracy.
+The annotations were reviewed using the raw footage and AI-assisted visual analysis. Frame-level event boundaries remain estimates. No method parameters were tuned on these holdout results.
 
-## Discussion
-
-The experimental results demonstrate that motion classification performance depends on the characteristics of the traffic scene, vehicle tracking quality, and temporal decision rules.
-
-The reviewed diagnostic test suggests that combining long-window and short-window motion estimates can improve queue estimation and movement-resumption detection compared with the conventional multi-frame method.
-
-However, the development and preliminary holdout results do not demonstrate consistent superiority of the hybrid method.
-
-The two-frame baseline remains competitive, particularly for rapid motion transitions, while the state-machine and multi-frame methods provide useful alternatives for stable motion classification.
-
-The results highlight the importance of evaluating both queue-count accuracy and event timing rather than relying on a single performance metric.
+See [Holdout annotation review](data/holdout/README.md).
 
 ## Repository Structure
 
@@ -486,7 +471,7 @@ The default hybrid parameters correspond to the frozen development-selected conf
 .\.venv\Scripts\python.exe summarize_development.py
 ```
 
-### Generate Preliminary Holdout Summary
+### Generate Holdout Summary
 
 ```powershell
 .\.venv\Scripts\python.exe summarize_holdout.py
@@ -562,7 +547,7 @@ See [Post-Review Visualization Documentation](docs/post_review_visualization.md)
 - Duplicate or merged detections can affect the estimated number of stopped vehicles.
 - Temporal smoothing may introduce detection delays.
 - Manual annotation and event-to-track association contain uncertainty.
-- Holdout annotations require further verification.
+- Holdout event boundaries are estimated, and individual track association is incomplete.
 - Overall accuracy can be inflated by empty-queue samples.
 - The proposed hybrid method does not consistently outperform all baselines.
 - Real-time deployment performance has not been established.

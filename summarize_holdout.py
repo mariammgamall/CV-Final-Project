@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -71,7 +71,7 @@ for scope, metric, title, filename in plots:
     )
 
     ax.bar_label(bars, fmt="%.3f", padding=3)
-    ax.set_title("Holdout Evaluation - Preliminary")
+    ax.set_title("Holdout Evaluation")
     ax.set_ylabel(title)
     ax.tick_params(axis="x", rotation=15)
     ax.margins(y=0.15)

@@ -1,9 +1,9 @@
 clip_id,method,manual_vehicle_id,track_id,event_type,ground_truth_frame,predicted_frame,delay_frames,delay_seconds,status
 cam4_holdout_002_raw,hybrid_motion,v01,514.0,stop,230,228.0,-2.0,-0.2,matched
 cam4_holdout_002_raw,hybrid_motion,v01,514.0,resume,335,340.0,5.0,0.5,matched
-cam4_holdout_002_raw,hybrid_motion,v02,460.0,stop,250,239.0,-11.0,-1.1,matched
-cam4_holdout_002_raw,hybrid_motion,v02,460.0,resume,343,350.0,7.0,0.7,matched
-cam4_holdout_002_raw,hybrid_motion,v03,,stop,285,,,,unmatched_track_id
+cam4_holdout_002_raw,hybrid_motion,v02,,stop,251,,,,unmatched_track_id
+cam4_holdout_002_raw,hybrid_motion,v02,,resume,346,,,,unmatched_track_id
+cam4_holdout_002_raw,hybrid_motion,v03,,stop,288,,,,unmatched_track_id
 cam4_holdout_002_raw,hybrid_motion,v03,,resume,360,,,,unmatched_track_id
 cam4_holdout_002_raw,hybrid_motion,v04,,stop,293,,,,unmatched_track_id
 cam4_holdout_002_raw,hybrid_motion,v04,,resume,374,,,,unmatched_track_id
