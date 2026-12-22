@@ -1,0 +1,11 @@
+method,clip_id,scope,evaluated_frames,mae,rmse,exact_count_accuracy_pct,overestimated_frames,underestimated_frames
+zero_count_baseline,cam4_holdout_002_raw,all_frames,60,0.6,1.3291601358251257,75.0,0,15
+zero_count_baseline,cam4_holdout_002_raw,non_empty_queue,15,2.4,2.6583202716502514,0.0,0,15
+two_frame,cam4_holdout_002_raw,all_frames,60,0.3333333333333333,0.8563488385776752,81.66666666666667,3,8
+two_frame,cam4_holdout_002_raw,non_empty_queue,15,1.2666666666666666,1.6931233465600393,33.33333333333333,2,8
+state_machine,cam4_holdout_002_raw,all_frames,60,0.35,0.8850612031567836,81.66666666666667,2,9
+state_machine,cam4_holdout_002_raw,non_empty_queue,15,1.3333333333333333,1.7511900715418263,33.33333333333333,1,9
+multi_frame_trend,cam4_holdout_002_raw,all_frames,60,0.26666666666666666,0.7302967433402214,85.0,0,9
+multi_frame_trend,cam4_holdout_002_raw,non_empty_queue,15,1.0666666666666667,1.4605934866804429,40.0,0,9
+hybrid_motion,cam4_holdout_002_raw,all_frames,60,0.3333333333333333,0.816496580927726,80.0,1,11
+hybrid_motion,cam4_holdout_002_raw,non_empty_queue,15,1.3333333333333333,1.632993161855452,20.0,1,11
